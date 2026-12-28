@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>小黑猫存钱本 · KuroNeko Ledger</title>
+    <meta name="description" content="小黑猫存钱本：简洁克制的纯本地记账、月度预算、储蓄目标、新房入住成本、等额本金房贷与提前还款模拟、失业抗风险测算工具。" />
+    <meta property="og:title" content="小黑猫存钱本 · KuroNeko Ledger" />
+    <meta property="og:description" content="零依赖纯静态原生网页版个人记账、预算、房贷与失业模拟工具，使用 IndexedDB 本地保存并支持离线使用。" />
+    <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="小黑猫账本" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      /* Flicker-free theme init + emergency white-screen safety net */
+      (function () {
+        try {
+          var pref = localStorage.getItem('kuroneko_theme_pref') || 'system';
+          var mql = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+          var isDark = pref === 'dark' || (pref === 'system' && mql && mql.matches);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+
+        window.__knBooted = false;
+        window.showKnError = function (msg) {
+          var root = document.getElementById('app');
+          if (!root || window.__knBooted) return;
+          root.innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif;text-align:center;">' +
+            '<div style="max-width:360px;background:var(--hig-card,#fff);border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.08);">' +
+            '<h2 style="margin:0 0 8px;font-size:18px;color:var(--hig-label,#1c1c1e);">页面初始化遇到问题</h2>' +
+            '<p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:var(--hig-label-2,#636366);">' +
+            String(msg || '资源加载失败或浏览器限制了本地存储。请尝试刷新页面或清除缓存。')
+              .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+            '</p>' +
+            '<button onclick="location.reload()" style="background:#007AFF;color:#fff;border:none;border-radius:12px;padding:10px 20px;font-size:15px;font-weight:600;cursor:pointer;">重新加载</button>' +
+            '</div></div>';
+        };
+        window.addEventListener('error', function (e) {
+          if (!window.__knBooted) {
+            window.showKnError(e && e.message ? e.message : '脚本加载异常');
+          }
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          if (!window.__knBooted) {
+            var reason = e && e.reason ? (e.reason.message || String(e.reason)) : '初始化异常';
+            window.showKnError(reason);
+          }
+        });
+      })();
+    </script>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot-loader">
+        <div class="boot-cat" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 27L12 10C11.8 8.7 13.2 7.8 14.3 8.5L27 17" fill="currentColor" />
+            <path d="M49 27L52 10C52.2 8.7 50.8 7.8 49.7 8.5L37 17" fill="currentColor" />
+            <ellipse cx="32" cy="36" rx="22" ry="19" fill="currentColor" />
+            <circle cx="24.5" cy="34" r="3" fill="var(--hig-card)" />
+            <circle cx="39.5" cy="34" r="3" fill="var(--hig-card)" />
+            <path d="M30 40.5C30 39.7 30.8 39 32 39C33.2 39 34 39.7 34 40.5C34 41.4 33 42.3 32 42.6C31 42.3 30 41.4 30 40.5Z" fill="var(--hig-card)" opacity="0.88" />
+          </svg>
+        </div>
+        <p class="boot-text">正在加载小黑猫账本…</p>
+      </div>
+    </div>
+
+    <noscript>
+      <div style="padding:32px;text-align:center;font-family:-apple-system,sans-serif;">
+        需要启用 JavaScript 才能使用小黑猫存钱本。
+      </div>
+    </noscript>
+
+    <!-- Ordered classic scripts: universal compatibility across Android Chrome, iOS Safari, Desktop Chrome & /Cat/ subpath -->
+    <script src="./js/icons.js"></script>
+    <script src="./js/dates.js"></script>
+    <script src="./js/finance.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/charts.js"></script>
+    <script src="./js/views-core.js"></script>
+    <script src="./js/views-house.js"></script>
+    <script src="./js/views-more.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
