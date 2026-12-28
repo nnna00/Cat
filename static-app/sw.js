@@ -1,5 +1,6 @@
 /* KuroNeko Ledger Static Service Worker - fully relative for /Cat/ subpath */
-var CACHE_NAME = 'kuroneko-static-v1';
+var CACHE_NAME = 'kuroneko-static-v2';
+var SCOPE_PATH = new URL('./', self.location.href).pathname;
 var PRECACHE_URLS = [
   './',
   './index.html',
@@ -65,8 +66,8 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  /* Only cache same-origin requests inside this app's scope */
-  if (url.origin !== self.location.origin) return;
+  /* Only cache same-origin requests inside this app's subpath scope */
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE_PATH)) return;
 
   /* Network-first for HTML navigations so updates always land cleanly */
   if (req.mode === 'navigate') {

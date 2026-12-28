@@ -13,12 +13,12 @@ export default defineConfig(({mode}) => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: './',
           name: '小黑猫存钱本',
           short_name: '小黑猫账本',
           description: '简洁的本地记账、预算、储蓄目标、新房房贷计算器与失业抗风险测算工具，支持离线使用。',
+          lang: 'zh-CN',
           theme_color: '#F2F2F7',
           background_color: '#F2F2F7',
           display: 'standalone',
@@ -27,19 +27,19 @@ export default defineConfig(({mode}) => {
           scope: './',
           icons: [
             {
-              src: 'pwa-192x192.png',
+              src: './pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: 'pwa-512x512.png',
+              src: './pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: 'pwa-maskable-512x512.png',
+              src: './pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -55,8 +55,7 @@ export default defineConfig(({mode}) => {
           skipWaiting: true,
         },
         devOptions: {
-          enabled: true,
-          type: 'module',
+          enabled: false,
         },
       }),
     ],
