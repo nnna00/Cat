@@ -400,6 +400,23 @@ async function startServer() {
       },
       appType: "spa",
     });
+
+    if (disableHmr) {
+      app.get("/@vite/client", async (req, res, next) => {
+        try {
+          const result = await vite.transformRequest(req.originalUrl);
+          if (!result) return next();
+          const code = result.code.replace(
+            "transport.connect(createHMRHandler(handleMessage));",
+            "/* HMR WebSocket disabled via DISABLE_HMR=true */"
+          );
+          res.type("application/javascript").send(code);
+        } catch (err) {
+          next(err);
+        }
+      });
+    }
+
     app.use(vite.middlewares);
 
     server.listen(PORT, "0.0.0.0", () => {

@@ -217,11 +217,32 @@
         reject(new Error('IndexedDB unavailable'));
         return;
       }
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (!settled) {
+          settled = true;
+          reject(new Error('IndexedDB open timeout'));
+        }
+      }, 2500);
+      function doneResolve(val) {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(val);
+        }
+      }
+      function doneReject(err) {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          reject(err);
+        }
+      }
       var req;
       try {
         req = indexedDB.open(DB_NAME, DB_VERSION);
       } catch (err) {
-        reject(err);
+        doneReject(err);
         return;
       }
       req.onupgradeneeded = function (event) {
@@ -234,13 +255,13 @@
         }
       };
       req.onsuccess = function () {
-        resolve(req.result);
+        doneResolve(req.result);
       };
       req.onerror = function () {
-        reject(req.error || new Error('Failed to open IndexedDB'));
+        doneReject(req.error || new Error('Failed to open IndexedDB'));
       };
       req.onblocked = function () {
-        reject(new Error('IndexedDB blocked'));
+        doneReject(new Error('IndexedDB blocked'));
       };
     });
     return _dbPromise;
