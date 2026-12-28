@@ -174,7 +174,7 @@ async function startServer() {
   });
 
   app.delete("/api/transactions/:id", (req, res) => {
-    const t = db.prepare("SELECT * FROM transactions WHERE id = ?").get() as any;
+    const t = db.prepare("SELECT * FROM transactions WHERE id = ?").get(req.params.id) as any;
     if (t) {
       const transaction = db.transaction(() => {
         const adjustment = t.type === 'income' ? -t.amount : t.amount;

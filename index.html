@@ -1,13 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>小黑猫存钱本 · KuroNeko Ledger</title>
+    <meta name="description" content="小黑猫存钱本：简洁克制的本地记账、月度预算、储蓄目标、新房入住成本、等额本金房贷与提前还款模拟、失业抗风险测算工具。" />
+    <meta property="og:title" content="小黑猫存钱本 · KuroNeko Ledger" />
+    <meta property="og:description" content="纯本地浏览器保存的个人记账、预算、新房房贷计算器、提前还款与失业模拟工具，支持离线使用。" />
+    <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="小黑猫账本" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('kuroneko_theme_pref') || 'system';
+          var isDark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

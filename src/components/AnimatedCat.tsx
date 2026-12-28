@@ -1,151 +1,49 @@
 import React from 'react';
-import { motion } from 'motion/react';
 
 interface AnimatedCatProps {
   size?: number;
   className?: string;
-  color?: string;
 }
 
-export default function AnimatedCat({ size = 40, className = "", color = "#ffffff" }: AnimatedCatProps) {
+/**
+ * Refined monochrome minimalist cat emblem (Apple-style rounded glyph).
+ * Adapts automatically between Light and Dark mode via currentColor / CSS tokens.
+ */
+export default function AnimatedCat({ size = 40, className = '' }: AnimatedCatProps) {
   return (
-    <motion.div
+    <div
       style={{ width: size, height: size }}
-      className={`relative flex items-center justify-center ${className}`}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
+      className={`relative flex items-center justify-center shrink-0 select-none ${className}`}
+      aria-hidden="true"
     >
-      <motion.svg
+      <svg
         width="100%"
         height="100%"
-        viewBox="0 0 200 200"
+        viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        animate={{
-          scaleY: [1, 1.05, 1],
-          scaleX: [1, 0.98, 1],
-          y: [0, -2, 0]
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
       >
-        {/* Tail - Bouncy and swaying */}
-        <motion.path
-          d="M140 160 C180 160 190 100 160 80"
-          stroke={color}
-          strokeWidth="12"
-          strokeLinecap="round"
-          animate={{ 
-            rotate: [-15, 15, -15],
-            scale: [1, 1.1, 1]
-          }}
-          transition={{ 
-            repeat: Infinity, 
-            duration: 2, 
-            ease: "easeInOut" 
-          }}
-          style={{ originX: "140px", originY: "160px" }}
+        {/* Ears */}
+        <path
+          d="M15 27L12 10C11.8 8.7 13.2 7.8 14.3 8.5L27 17"
+          fill="var(--hig-label)"
         />
-
-        {/* Body - Rounder and squishier */}
-        <motion.ellipse
-          cx="100"
-          cy="120"
-          rx="75"
-          ry="65"
-          fill="#000000"
-          stroke={color}
-          strokeWidth="6"
+        <path
+          d="M49 27L52 10C52.2 8.7 50.8 7.8 49.7 8.5L37 17"
+          fill="var(--hig-label)"
         />
-
-        {/* Ears - Twitching */}
-        <motion.path
-          d="M50 75 L30 30 L80 60"
-          fill="#000000"
-          stroke={color}
-          strokeWidth="6"
-          strokeLinejoin="round"
-          animate={{ rotate: [-5, 10, -5] }}
-          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-          style={{ originX: "65px", originY: "70px" }}
+        {/* Head */}
+        <ellipse cx="32" cy="36" rx="22" ry="19" fill="var(--hig-label)" />
+        {/* Calm expressive eyes */}
+        <circle cx="24.5" cy="34" r="3" fill="var(--hig-card)" />
+        <circle cx="39.5" cy="34" r="3" fill="var(--hig-card)" />
+        {/* Tiny nose */}
+        <path
+          d="M30 40.5C30 39.7 30.8 39 32 39C33.2 39 34 39.7 34 40.5C34 41.4 33 42.3 32 42.6C31 42.3 30 41.4 30 40.5Z"
+          fill="var(--hig-card)"
+          opacity="0.88"
         />
-        <motion.path
-          d="M150 75 L170 30 L120 60"
-          fill="#000000"
-          stroke={color}
-          strokeWidth="6"
-          strokeLinejoin="round"
-          animate={{ rotate: [5, -10, 5] }}
-          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut", delay: 0.2 }}
-          style={{ originX: "135px", originY: "70px" }}
-        />
-
-        {/* Face Group - Moves slightly for depth */}
-        <motion.g
-          animate={{ y: [0, 2, 0] }}
-          transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-        >
-          {/* Eyes - Blinking and expressive */}
-          <motion.g>
-            {/* Left Eye */}
-            <circle cx="70" cy="110" r="15" fill="white" />
-            <motion.circle cx="70" cy="110" r="8" fill="black" 
-              animate={{ x: [-2, 2, -2] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-            />
-            <motion.rect
-              x="50" y="90" width="40" height="40"
-              fill="#000000"
-              initial={{ scaleY: 0 }}
-              animate={{ scaleY: [0, 0, 1, 0, 0] }}
-              transition={{ repeat: Infinity, duration: 4, times: [0, 0.8, 0.85, 0.9, 1] }}
-              style={{ originY: "110px" }}
-            />
-
-            {/* Right Eye */}
-            <circle cx="130" cy="110" r="15" fill="white" />
-            <motion.circle cx="130" cy="110" r="8" fill="black"
-              animate={{ x: [-2, 2, -2] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-            />
-            <motion.rect
-              x="110" y="90" width="40" height="40"
-              fill="#000000"
-              initial={{ scaleY: 0 }}
-              animate={{ scaleY: [0, 0, 1, 0, 0] }}
-              transition={{ repeat: Infinity, duration: 4, times: [0, 0.8, 0.85, 0.9, 1] }}
-              style={{ originY: "110px" }}
-            />
-          </motion.g>
-
-          {/* Nose & Mouth */}
-          <motion.path
-            d="M95 130 Q100 135 105 130"
-            stroke={color}
-            strokeWidth="4"
-            strokeLinecap="round"
-          />
-          <motion.path
-            d="M90 140 Q100 150 110 140"
-            stroke={color}
-            strokeWidth="3"
-            strokeLinecap="round"
-            animate={{ scaleY: [1, 0.5, 1] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-          />
-        </motion.g>
-
-        {/* Whiskers */}
-        <motion.g stroke={color} strokeWidth="3" strokeLinecap="round">
-          <motion.line x1="50" y1="125" x2="20" y2="120" animate={{ rotate: [-5, 5, -5] }} transition={{ repeat: Infinity, duration: 2 }} />
-          <motion.line x1="50" y1="135" x2="20" y2="140" animate={{ rotate: [5, -5, 5] }} transition={{ repeat: Infinity, duration: 2 }} />
-          <motion.line x1="150" y1="125" x2="180" y2="120" animate={{ rotate: [5, -5, 5] }} transition={{ repeat: Infinity, duration: 2 }} />
-          <motion.line x1="150" y1="135" x2="180" y2="140" animate={{ rotate: [-5, 5, -5] }} transition={{ repeat: Infinity, duration: 2 }} />
-        </motion.g>
-      </motion.svg>
-    </motion.div>
+      </svg>
+    </div>
   );
 }

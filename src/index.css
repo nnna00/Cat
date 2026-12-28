@@ -1,38 +1,315 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
-  --color-cat-black: #000000;
-  --color-cat-dark: #0a0a0a;
-  --color-cat-accent: #ffffff; /* White accent */
-  --color-cat-gold: #ffffff; /* Monochrome gold -> white */
-  --color-cat-purple: #ffffff; /* Monochrome purple -> white */
-  --color-cat-gray: #1a1a1a;
-  --color-cat-light-gray: #333333;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Menlo", "Monaco", "Cascadia Mono", monospace;
+
+  /* Apple HIG semantic colors mapped through CSS variables */
+  --color-hig-bg: var(--hig-bg);
+  --color-hig-card: var(--hig-card);
+  --color-hig-elevated: var(--hig-elevated);
+  --color-hig-fill: var(--hig-fill);
+  --color-hig-fill-strong: var(--hig-fill-strong);
+  --color-hig-sep: var(--hig-sep);
+  --color-hig-label: var(--hig-label);
+  --color-hig-label-2: var(--hig-label-2);
+  --color-hig-label-3: var(--hig-label-3);
+  --color-hig-accent: var(--hig-accent);
+  --color-hig-accent-soft: var(--hig-accent-soft);
+  --color-hig-green: var(--hig-green);
+  --color-hig-green-text: var(--hig-green-text);
+  --color-hig-green-soft: var(--hig-green-soft);
+  --color-hig-red: var(--hig-red);
+  --color-hig-red-text: var(--hig-red-text);
+  --color-hig-red-soft: var(--hig-red-soft);
+  --color-hig-orange: var(--hig-orange);
+  --color-hig-orange-text: var(--hig-orange-text);
+  --color-hig-orange-soft: var(--hig-orange-soft);
+}
+
+:root {
+  --hig-bg: #F2F2F7;
+  --hig-card: #FFFFFF;
+  --hig-elevated: #FFFFFF;
+  --hig-fill: rgba(120, 120, 128, 0.09);
+  --hig-fill-strong: rgba(120, 120, 128, 0.16);
+  --hig-sep: rgba(60, 60, 67, 0.13);
+  --hig-label: #1C1C1E;
+  --hig-label-2: #636366;
+  --hig-label-3: #8E8E93;
+  --hig-accent: #007AFF;
+  --hig-accent-soft: rgba(0, 122, 255, 0.11);
+  --hig-green: #34C759;
+  --hig-green-text: #1D7F37;
+  --hig-green-soft: rgba(52, 199, 89, 0.12);
+  --hig-red: #FF3B30;
+  --hig-red-text: #C9251C;
+  --hig-red-soft: rgba(255, 59, 48, 0.10);
+  --hig-orange: #FF9500;
+  --hig-orange-text: #A85B00;
+  --hig-orange-soft: rgba(255, 149, 0, 0.12);
+  --hig-glass-bg: rgba(255, 255, 255, 0.78);
+  --hig-glass-sidebar: rgba(247, 247, 250, 0.85);
+  --hig-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(60, 60, 67, 0.08);
+  --hig-sheet-shadow: 0 20px 50px rgba(0, 0, 0, 0.16), 0 0 0 0.5px rgba(60, 60, 67, 0.10);
+  --hig-chart-grid: rgba(60, 60, 67, 0.10);
+  --hig-chart-axis: #8E8E93;
+  --hig-tooltip-bg: rgba(255, 255, 255, 0.96);
+  --hig-tooltip-border: rgba(60, 60, 67, 0.14);
+}
+
+.dark {
+  --hig-bg: #000000;
+  --hig-card: #1C1C1E;
+  --hig-elevated: #2C2C2E;
+  --hig-fill: rgba(120, 120, 128, 0.22);
+  --hig-fill-strong: rgba(120, 120, 128, 0.34);
+  --hig-sep: rgba(84, 84, 88, 0.52);
+  --hig-label: #F5F5F7;
+  --hig-label-2: #AEAEB2;
+  --hig-label-3: #8E8E93;
+  --hig-accent: #0A84FF;
+  --hig-accent-soft: rgba(10, 132, 255, 0.18);
+  --hig-green: #30D158;
+  --hig-green-text: #30D158;
+  --hig-green-soft: rgba(48, 209, 88, 0.16);
+  --hig-red: #FF453A;
+  --hig-red-text: #FF6961;
+  --hig-red-soft: rgba(255, 69, 58, 0.16);
+  --hig-orange: #FF9F0A;
+  --hig-orange-text: #FFB340;
+  --hig-orange-soft: rgba(255, 159, 10, 0.16);
+  --hig-glass-bg: rgba(28, 28, 30, 0.78);
+  --hig-glass-sidebar: rgba(22, 22, 24, 0.86);
+  --hig-card-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --hig-sheet-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  --hig-chart-grid: rgba(255, 255, 255, 0.08);
+  --hig-chart-axis: #8E8E93;
+  --hig-tooltip-bg: rgba(44, 44, 46, 0.96);
+  --hig-tooltip-border: rgba(255, 255, 255, 0.12);
 }
 
 @layer base {
+  html {
+    background-color: var(--hig-bg);
+    color: var(--hig-label);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
-    @apply bg-cat-black text-white font-sans;
+    background-color: var(--hig-bg);
+    color: var(--hig-label);
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .dark body {
+    letter-spacing: 0;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--hig-accent);
+    outline-offset: 2px;
   }
 }
 
-.cat-card {
-  @apply bg-cat-dark border border-white/10 rounded-2xl p-4 shadow-lg;
+/* Layer 1: Control Layer (light translucent glass strictly for navigation/bars) */
+.hig-glass {
+  background-color: var(--hig-glass-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
 }
 
-.cat-input {
-  @apply bg-cat-black border border-white/20 rounded-xl px-4 py-2 focus:border-white outline-none transition-all;
+.hig-sidebar {
+  background-color: var(--hig-glass-sidebar);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border-right: 0.5px solid var(--hig-sep);
 }
 
-.cat-btn {
-  @apply bg-white text-black font-semibold rounded-xl px-6 py-2 hover:bg-white/90 transition-all active:scale-95;
+/* Layer 2: Auxiliary Layer (modals, bottom sheets, filter bars) */
+.hig-sheet {
+  background-color: var(--hig-elevated);
+  box-shadow: var(--hig-sheet-shadow);
 }
 
-.cat-btn-secondary {
-  @apply bg-white/10 text-white font-semibold rounded-xl px-6 py-2 hover:bg-white/20 transition-all active:scale-95 border border-white/10;
+/* Layer 3: Content Layer (solid, clean, ultra-legible financial cards) */
+.hig-card {
+  background-color: var(--hig-card);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--hig-card-shadow);
 }
 
+@media (min-width: 768px) {
+  .hig-card {
+    padding: 20px;
+  }
+}
+
+/* Unified Form Inputs */
+.hig-input {
+  width: 100%;
+  background-color: var(--hig-fill);
+  border: 1px solid transparent;
+  border-radius: 11px;
+  padding: 10px 13px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--hig-label);
+  outline: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.hig-input::placeholder {
+  color: var(--hig-label-3);
+}
+
+.hig-input:focus {
+  background-color: var(--hig-card);
+  border-color: var(--hig-accent);
+}
+
+.hig-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Unified Buttons */
+.hig-btn-primary {
+  background-color: var(--hig-accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  border-radius: 12px;
+  padding: 11px 18px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.hig-btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.hig-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.hig-btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.hig-btn-secondary {
+  background-color: var(--hig-fill);
+  color: var(--hig-label);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  border-radius: 12px;
+  padding: 11px 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.hig-btn-secondary:hover:not(:disabled) {
+  background-color: var(--hig-fill-strong);
+}
+
+.hig-btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Segmented Control (iOS native) */
+.hig-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background-color: var(--hig-fill);
+  gap: 2px;
+}
+
+.hig-segmented-btn {
+  padding: 6px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--hig-label-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.hig-segmented-btn:hover {
+  color: var(--hig-label);
+}
+
+.hig-segmented-btn[data-active="true"] {
+  background-color: var(--hig-card);
+  color: var(--hig-label);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+
+.dark .hig-segmented-btn[data-active="true"] {
+  background-color: #3A3A3C;
+  color: #F5F5F7;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* Numeric Discipline */
+.hig-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Hairline separator utility */
+.hig-divider {
+  border-color: var(--hig-sep);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 142, 147, 0.32);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(142, 142, 147, 0.55);
+}
